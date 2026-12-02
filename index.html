@@ -159,6 +159,32 @@
         }
       }
     });
+    AFRAME.registerComponent("limites-camara", {
+  schema: {
+    minX: { default: -0.48 },
+    maxX: { default: 0.48 },
+    minZ: { default: -3.3 },
+    maxZ: { default: 3.5 },
+    altura: { default: 1.6 }
+  },
+
+  tock: function () {
+    const posicion = this.el.object3D.position;
+    const limites = this.data;
+
+    posicion.x = Math.max(
+      limites.minX,
+      Math.min(limites.maxX, posicion.x)
+    );
+
+    posicion.z = Math.max(
+      limites.minZ,
+      Math.min(limites.maxZ, posicion.z)
+    );
+
+    posicion.y = limites.altura;
+  }
+});
   </script>
 </head>
 
