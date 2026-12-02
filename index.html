@@ -185,6 +185,51 @@
     posicion.y = limites.altura;
   }
 });
+AFRAME.registerComponent("limites-giro", {
+  dependencies: ["look-controls"],
+
+  schema: {
+    izquierda: { default: 80 },
+    derecha: { default: 80 },
+    arriba: { default: 35 },
+    abajo: { default: 30 }
+  },
+
+  tick: function () {
+    // No restringir el seguimiento de cabeza en un visor.
+    if (this.el.sceneEl.is("vr-mode")) return;
+
+    const controles = this.el.components["look-controls"];
+    if (!controles || !controles.yawObject || !controles.pitchObject) {
+      return;
+    }
+
+    const grados = Math.PI / 180;
+    const limites = this.data;
+
+    // Giro horizontal.
+    controles.yawObject.rotation.y = THREE.MathUtils.clamp(
+      controles.yawObject.rotation.y,
+      -limites.derecha * grados,
+      limites.izquierda * grados
+    );
+
+    // Giro vertical.
+    controles.pitchObject.rotation.x = THREE.MathUtils.clamp(
+      controles.pitchObject.rotation.x,
+      -limites.abajo * grados,
+      limites.arriba * grados
+    );
+
+    // Aplicar la orientación limitada a la cámara.
+    this.el.object3D.rotation.set(
+      controles.pitchObject.rotation.x,
+      controles.yawObject.rotation.y,
+      0,
+      "YXZ"
+    );
+  }
+});
   </script>
 </head>
 
@@ -261,7 +306,13 @@ dur: 200; startEvents: mouseleave"
     maxX: 0.48;
     minZ: -3.3;
     maxZ: 3.5;
-    altura: 1.6">
+    altura: 1.6"
+
+    limites-giro="
+    izquierda: 80;
+    derecha: 80;
+    arriba: 35;
+    abajo: 30">
 </a-entity>
 
     <!-- Iluminación -->
