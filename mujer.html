@@ -33,6 +33,12 @@
         id="carton-oscuro"
         material="color: #654A30; roughness: 1; metalness: 0">
       </a-mixin>
+
+       <a-asset-item
+    id="mujer"
+    src="activos/mujer.glb">
+  </a-asset-item>
+
     </a-assets>
 
     <!-- FIGURA: frente orientado hacia +Z -->
@@ -320,6 +326,13 @@
       look-controls="pointerLockEnabled: false"
       wasd-controls="acceleration: 10">
     </a-entity>
+
+    <a-entity
+  gltf-model="#mujer"
+    position="-1 1 1" rotation="0 0 0"
+  scale="2 2 2">
+</a-entity>
+
 
   </a-scene>
 </body>
