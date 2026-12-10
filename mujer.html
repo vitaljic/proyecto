@@ -39,6 +39,11 @@
     src="activos/mujer 2.glb">
   </a-asset-item>
 
+      <a-asset-item
+    id="campana_clon_3s"
+    src="activos/campana_clon_3s.mp3">
+  </a-asset-item>
+
     </a-assets>
 
     <!-- Nubes como recortes gruesos de cartón -->
@@ -91,7 +96,9 @@
     <a-entity
   gltf-model="#mujer 2"
     position="2 4 -3" rotation="0 -90 0"
-  scale="4 4 4">
+  scale="4 4 4"
+  sound="src: #campana_clon_3s; on: click;
+positional: true">
 </a-entity>
 
  <!-- Luz cálida lateral -->
