@@ -88,21 +88,10 @@
       wasd-controls="acceleration: 10">
     </a-entity>
 
-  <a-entity
-  gltf-model="#mujer2"
-  class="clickeable"
-  position="2 4 -3"
-  rotation="0 -90 0"
-  scale="4 4 4"
-
-  onclick="
-    const giro = this.getAttribute('rotation');
-    this.setAttribute('rotation', {
-      x: giro.x,
-      y: giro.y + 90,
-      z: giro.z
-    });
-  ">
+    <a-entity
+  gltf-model="#mujer 2"
+    position="2 4 -3" rotation="0 -90 0"
+  scale="4 4 4">
 </a-entity>
 
  <!-- Luz cálida lateral -->
