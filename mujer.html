@@ -79,7 +79,22 @@
       shadow="receive: true">
     </a-plane>
 
-    <!-- Luz cálida lateral -->
+    <!-- Cámara baja: vista en contrapicado -->
+    <a-entity
+      camera="fov: 70"
+      position="5 1.6 10"
+      rotation="20 0 0"
+      look-controls="pointerLockEnabled: false"
+      wasd-controls="acceleration: 10">
+    </a-entity>
+
+    <a-entity
+  gltf-model="#mujer 2"
+    position="2 2.5 -3" rotation="0 -90 0"
+  scale="4 4 4">
+</a-entity>
+
+ <!-- Luz cálida lateral -->
     <a-light type="ambient" color="#C3CCD8" intensity="0.8">
     </a-light>
 
@@ -96,21 +111,6 @@
              shadowCameraTop: 10;
              shadowCameraBottom: -10">
     </a-entity>
-
-    <!-- Cámara baja: vista en contrapicado -->
-    <a-entity
-      camera="fov: 70"
-      position="5 1.6 10"
-      rotation="20 0 0"
-      look-controls="pointerLockEnabled: false"
-      wasd-controls="acceleration: 10">
-    </a-entity>
-
-    <a-entity
-  gltf-model="#mujer 2"
-    position="2 2.5 -3" rotation="0 -90 0"
-  scale="4 4 4">
-</a-entity>
 
 
   </a-scene>
