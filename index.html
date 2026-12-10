@@ -243,8 +243,8 @@ AFRAME.registerComponent("limites-giro", {
   </a-asset-item>
   <a-asset-item id="mochila 2" src="activos/mochila 2.glb"></a-asset-item>
   <a-asset-item id="foto 1" 
- 
   src="activos/foto 1.glb"></a-asset-item>
+  <a-asset-item id="campana_clan_3s" src="activos/campana_clan_3s.mp3"></a-asset-item>
 
   
 </a-assets>
@@ -256,6 +256,8 @@ AFRAME.registerComponent("limites-giro", {
 dur: 200; startEvents: mouseenter"
 animation__leave="property: position; to: -1.3 1 1.3;
 dur: 200; startEvents: mouseleave"
+sound="src: #campana_clan_3s; on: click;
+positional: true"
   position="-1.3 1 1.3" rotation="0 -45 0"
   scale="2 2 2">
   
