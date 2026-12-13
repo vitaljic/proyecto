@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Ecos de infancia</title>
+
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js">
+  </script>
+
+  <script>
+
+    // FRASES Y ARCHIVOS DE AUDIO
+
+    const frases = [
+
+      ["¿Hasta cuándo molestas?", "01.mp3"],
+
+      ["En lo que hagas siempre, tienes que ser el mejor", "02.mp3"],
+
+      ["No puedes hacer nada bien", "03.mp3"],
+
+      ["Déjalo, si lo vas a hacer mal, mejor no lo hagas", "04.mp3"],
+
+      ["Yaaa, si no pasó nada", "05.mp3"],
+
+      ["¿Por esa tontera te vas a enojar?", "06.mp3"],
+
+      ["Uuuyy, tanta risa, ¿te tragaste un Tony?", "07.mp3"],
+
+      ["El mariquita, tiene miedo", "08.mp3"],
+
+      ["Ya empezó el llorón", "09.mp3"],
+
+      ["Estoy orgulloso de ti", "10.mp3"],
+
+      ["Eres un inútil", "11.mp3"],
+
+      ["¿Por qué no eres como tu hermano?", "12.mp3"],
+
+      ["Siempre puedes contar conmigo", "13.mp3"],
+
+      ["Me tienes aburrido", "14.mp3"],
+
+      ["Nunca vas a lograr nada", "15.mp3"],
+
+      ["No te quiero cuando te portas así", "16.mp3"],
+
+      ["Los niños no opinan", "17.mp3"],
+
+      ["Tranquilo, todos se equivocan", "18.mp3"],
+
+      ["Tú puedes", "19.mp3"],
+
+      ["Te estoy diciendo que NO", "20.mp3"],
+
+      ["¡CÁLLATE!", "21.mp3"]
+
+    ];
+
+
+    // CREACIÓN DE FRASES FLOTANTES
+
+    AFRAME.registerComponent("crear-frases", {
+
+      init: function () {
+
+        const contenedor = this.el;
+
+        const radio = 10;
+
+        frases.forEach((datos, i) => {
+
+          const texto = datos[0];
+          const audio = datos[1];
+
+          // Distribución en tres alturas
+
+          const fila = Math.floor(i / 7);
+
+          const angulo =
+            (i % 7) * (Math.PI * 2 / 7)
+            + fila * 0.23;
+
+          const x = Math.sin(angulo) * radio;
+
+          const z = -Math.cos(angulo) * radio;
+
+          const y = 3.5 + fila * 3.5
+                    + Math.sin(i * 3) * 0.4;
+
+          const elemento = document.createElement("a-entity");
+
+          elemento.setAttribute("class", "clickeable");
+
+          elemento.setAttribute(
+            "position",
+            x + " " + y + " " + z
+          );
+
+          // Superficie invisible para detectar el clic
+
+          elemento.setAttribute("geometry", {
+            primitive: "plane",
+            width: 7,
+            height: 1.8
+          });
+
+          elemento.setAttribute("material", {
+            shader: "flat",
+            transparent: true,
+            opacity: 0,
+            depthWrite: false,
+            side: "double"
+          });
+
+          // Características del texto
+
+          elemento.setAttribute("text", {
+            value: texto,
+            align: "center",
+            anchor: "center",
+            color: "#FFFFFF",
+            width: 7,
+            wrapCount: 25,
+            side: "double",
+            font: "mozillavr",
+            baseline: "center"
+          });
+
+          // Mantener el texto orientado hacia la cámara
+
+          elemento.setAttribute("mirar-camara", "");
+
+          // Movimiento flotante
+
+          elemento.setAttribute("animation__flotar", {
+            property: "position",
+            from: x + " " + (y - 0.2) + " " + z,
+            to: x + " " + (y + 0.2) + " " + z,
+            dur: 3500 + Math.random() * 3500,
+            dir: "alternate",
+            loop: true,
+            easing: "easeInOutSine"
+          });
+
+          // Aumentar tamaño al pasar el mouse
+
+          elemento.setAttribute("animation__entrar", {
+            property: "scale",
+            to: "1.15 1.15 1.15",
+            dur: 300,
+            startEvents: "mouseenter"
+          });
+
+          // Recuperar tamaño original
+
+          elemento.setAttribute("animation__salir", {
+            property: "scale",
+            to: "1 1 1",
+            dur: 300,
+            startEvents: "mouseleave"
+          });
+
+          // Cambiar color al pasar el mouse
+
+          elemento.addEventListener("mouseenter", function () {
+
+            elemento.setAttribute(
+              "text",
+              "color",
+              "#FFD580"
+            );
+
+          });
+
+          elemento.addEventListener("mouseleave", function () {
+
+            elemento.setAttribute(
+              "text",
+              "color",
+              "#FFFFFF"
+            );
+
+          });
+
+          // Sonido espacial independiente por frase
+
+          elemento.setAttribute("sound", {
+
+            src: "url(./sonidos/" + audio + ")",
+
+            autoplay: false,
+
+            loop: false,
+
+            positional: true,
+
+            volume: 1,
+
+            refDistance: 10,
+
+            rolloffFactor: 1,
+
+            distanceModel: "inverse"
+
+          });
+
+          // Reproducir sonido al hacer clic
+
+          elemento.addEventListener("click", function () {
+
+            const sonido = elemento.components.sound;
+
+            if (sonido) {
+
+              sonido.stopSound();
+              sonido.playSound();
+
+            }
+
+          });
+
+          contenedor.appendChild(elemento);
+
+        });
+
+      }
+
+    });
+
+
+    // ORIENTACIÓN DE LAS FRASES
+
+    AFRAME.registerComponent("mirar-camara", {
+
+      init: function () {
+
+        this.destino = new THREE.Vector3();
+
+      },
+
+      tick: function () {
+
+        const camara = this.el.sceneEl.camera;
+
+        if (!camara) return;
+
+        camara.getWorldPosition(this.destino);
+
+        this.el.object3D.lookAt(this.destino);
+
+      }
+
+    });
+
+
+    // LÍMITES DE DESPLAZAMIENTO
+
+    AFRAME.registerComponent("limites-camara", {
+
+      tick: function () {
+
+        const posicion = this.el.object3D.position;
+
+        posicion.x = THREE.MathUtils.clamp(
+          posicion.x, -3, 3
+        );
+
+        posicion.z = THREE.MathUtils.clamp(
+          posicion.z, -3, 3
+        );
+
+        posicion.y = 1.6;
+
+      }
+
+    });
+
+
+    // ESTRELLAS EN EL CIELO
+
+    AFRAME.registerComponent("crear-estrellas", {
+
+      init: function () {
+
+        const puntos = [];
+
+        for (let i = 0; i < 1800; i++) {
+
+          const angulo = Math.random() * Math.PI * 2;
+
+          const altura = Math.random();
+
+          const radio = 65;
+
+          const horizontal =
+            Math.sqrt(1 - altura * altura);
+
+          puntos.push(
+
+            Math.cos(angulo) * horizontal * radio,
+
+            altura * radio,
+
+            Math.sin(angulo) * horizontal * radio
+
+          );
+
+        }
+
+        const geometria = new THREE.BufferGeometry();
+
+        geometria.setAttribute(
+
+          "position",
+
+          new THREE.Float32BufferAttribute(puntos, 3)
+
+        );
+
+        const material = new THREE.PointsMaterial({
+
+          color: "#FFFFFF",
+
+          size: 0.1,
+
+          transparent: true,
+
+          opacity: 0.7,
+
+          fog: false
+
+        });
+
+        const estrellas = new THREE.Points(
+          geometria,
+          material
+        );
+
+        this.el.setObject3D("estrellas", estrellas);
+
+      }
+
+    });
+
+
+    // CIELO DEGRADADO
+
+    AFRAME.registerComponent("cielo-degradado", {
+
+      init: function () {
+
+        const geometria = new THREE.SphereGeometry(
+          90, 48, 32
+        );
+
+        const material = new THREE.ShaderMaterial({
+
+          side: THREE.BackSide,
+
+          depthWrite: false,
+
+          vertexShader: \`
+            varying vec3 direccion;
+
+            void main() {
+
+              direccion = position;
+
+              gl_Position =
+                projectionMatrix *
+                modelViewMatrix *
+                vec4(position, 1.0);
+
+            }
+          \`,
+
+          fragmentShader: \`
+            varying vec3 direccion;
+
+            void main() {
+
+              float altura =
+                max(normalize(direccion).y, 0.0);
+
+              vec3 horizonte = vec3(0.94, 0.77, 0.75);
+
+              vec3 medio = vec3(0.40, 0.40, 0.62);
+
+              vec3 superior = vec3(0.05, 0.08, 0.20);
+
+              vec3 color = mix(
+                horizonte,
+                medio,
+                smoothstep(0.0, 0.3, altura)
+              );
+
+              color = mix(
+                color,
+                superior,
+                smoothstep(0.3, 1.0, altura)
+              );
+
+              gl_FragColor = vec4(color, 1.0);
+
+            }
+          \`
+
+        });
+
+        this.el.setObject3D(
+
+          "cielo",
+
+          new THREE.Mesh(geometria, material)
+
+        );
+
+      }
+
+    });
+
+  </script>
+
+</head>
+
+
+<body>
+
+  <a-scene
+
+    background="color: #F0C4BF"
+
+    fog="type: linear;
+         color: #F0C4BF;
+         near: 16;
+         far: 45"
+
+    renderer="antialias: true">
+
+    <!-- CIELO -->
+
+    <a-entity cielo-degradado>
+    </a-entity>
+
+
+    <!-- ESTRELLAS -->
+
+    <a-entity crear-estrellas>
+    </a-entity>
+
+
+    <!-- PISO APARENTEMENTE INFINITO -->
+
+    <a-plane
+      position="0 0 0"
+      rotation="-90 0 0"
+      width="500"
+      height="500"
+      material="color: #B8B5C9;
+                shader: flat;
+                fog: true">
+    </a-plane>
+
+
+    <!-- FRASES FLOTANTES -->
+
+    <a-entity crear-frases>
+    </a-entity>
+
+
+    <!-- CURSOR DEL MOUSE -->
+
+    <a-entity
+      cursor="rayOrigin: mouse; fuse: false"
+      raycaster="objects: .clickeable; far: 40">
+    </a-entity>
+
+
+    <!-- CÁMARA -->
+
+    <a-entity
+      id="camara"
+
+      camera="fov: 75"
+
+      position="0 1.6 0"
+
+      look-controls="
+        pointerLockEnabled: false;
+        mouseEnabled: true"
+
+      wasd-controls="
+        acceleration: 10;
+        fly: false"
+
+      limites-camara>
+
+    </a-entity>
+
+
+    <!-- ILUMINACIÓN -->
+
+    <a-light
+      type="ambient"
+      color="#FFFFFF"
+      intensity="1.2">
+    </a-light>
+
+  </a-scene>
+
+</body>
+</html>
