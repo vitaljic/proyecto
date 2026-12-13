@@ -250,6 +250,8 @@ AFRAME.registerComponent("limites-giro", {
 </audio>
 <audio id="campana_clon_3s" src="activos/campana_clon_3s.mp3">
 </audio>
+<audio id="tren_en_marcha_suave_15s" src="activos/tren_en_marcha_suave_15s.mp3">
+</audio>
   
 </a-assets>
 
@@ -299,7 +301,14 @@ dur: 200; startEvents: mouseleave"
 </a-entity>  
 
     <!-- Vagón generado con geometría sencilla -->
-    <a-entity crear-vagon></a-entity>
+    <a-entity crear-vagon;
+    sound="src: #tren_en_marcha_suave_15s;
+           autoplay: true;
+           loop: true;
+           positional: false;
+           volume: 0.4">
+
+    </a-entity>
 <a-entity
   cursor="rayOrigin: mouse; fuse: false"
   raycaster="objects: .clickeable; far: 20">
