@@ -244,8 +244,12 @@ AFRAME.registerComponent("limites-giro", {
   <a-asset-item id="mochila 2" src="activos/mochila 2.glb"></a-asset-item>
   <a-asset-item id="foto 1" 
   src="activos/foto 1.glb"></a-asset-item>
-  <a-asset-item id="campana_clan_3s" src="activos/campana_clan_3s.mp3"></a-asset-item>
-
+  <audio id="campana_clin_3s" src="activos/campana_clin_3s.mp3">
+</audio>
+<audio id="campana_clan_3s" src="activos/campana_clan_3s.mp3">
+</audio>
+<audio id="campana_clon_3s" src="activos/campana_clon_3s.mp3">
+</audio>
   
 </a-assets>
 
@@ -259,7 +263,7 @@ dur: 200; startEvents: mouseleave"
 
   position="-1.3 1 1.3" rotation="0 -45 0"
   scale="2 2 2"
-  sound="src: #campana_clan_3s; on: mouseenter;
+  sound="src: #campana_clin_3s; on: mouseenter;
 positional: true">
   
 </a-entity>  
@@ -267,7 +271,7 @@ positional: true">
      <a-entity
   gltf-model="#mochila 2" 
   class="clickeable"
-    sound="src: #campana_clan_3s.mp3; on: mouseenter;
+    sound="src: #campana_clan_3s; on: mouseenter;
          positional: false;
          volume: 1"
   animation__enter="property: position; to: 1.3 1.3 -0.6;
@@ -276,6 +280,7 @@ animation__leave="property: position; to: 1.3 1 -0.6;
 dur: 200; startEvents: mouseleave"
   position="1.3 1 -0.6" rotation="0 -165 0"
   scale="1.4 1.2 1.3"
+
   onclick="window.location.href='./mujer.html'">
 </a-entity>  
 
@@ -288,6 +293,9 @@ animation__leave="property: position; to: -1.3 1 -3;
 dur: 200; startEvents: mouseleave"
   position="-1.3 1 -3" rotation="0 -45 0"
   scale="1.5 1.5 1.5"
+  sound="src: #campana_clon_3s; on: mouseenter;
+         positional: false;
+         volume: 1"
    onclick="window.location.href='./interior.html'">
  
 </a-entity>  
