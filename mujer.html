@@ -38,8 +38,7 @@
     id="mujer 2"
     src="activos/mujer 2.glb">
   </a-asset-item>
-
-  <audio id="campana_clon_3s.mp3" src="activos/campana_clon_3s.mp3">
+  <audio id="ocupada.mp3" src="activos/ocupada.mp3">
 </audio>
   </a-asset-item>
 
@@ -98,8 +97,8 @@
   class="clickeable"
     position="2 4 -3" rotation="0 -90 0"
   scale="4 4 4"
-  sound="src: #campana_clon_3s; on: click;
-positional: false"
+  sound="src: #ocupada; on: click;
+positional: true"
   onclick="
     this.giro = (this.giro ?? -90) + -90;
 
