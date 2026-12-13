@@ -101,9 +101,17 @@
   scale="4 4 4"
   sound="src: #campana_clon_3s; on: click;
 positional: true"
-animation__click="property: rotation;
-from: 0 -90 0; to: 0 -180 0;
-dur: 1000; startEvents: click">
+  onclick="
+    this.giro = (this.giro ?? -90) + -90;
+
+    this.setAttribute('animation__giro', {
+      property: 'rotation',
+      to: '0 ' + this.giro + ' 0',
+      dur: 800,
+      easing: 'easeInOutQuad'
+    });
+  ">
+</a-entity>
     <a-entity
   cursor="rayOrigin: mouse; fuse: false"
   raycaster="objects: .clickeable; far: 20">
