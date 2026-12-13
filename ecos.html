@@ -10,46 +10,24 @@
 
 <body>
 
+    <a-entity
+  id="frase01"
+  mixin="frase"
+  class="clickeable"
+  position="-5 3 -8"
+  rotation="0 30 0"
 
-<a-scene
-  background="color: #BCC9DC"
-  fog="type: linear; color: #BCC9DC; near: 15; far: 35"
-  cursor="rayOrigin: mouse; fuse: false"
-  raycaster="objects: .clickeable; far: 30">
+  sound="src: url(./activos/voz01.mp3);
+         on: click;
+         positional: true;
+         loop: false;
+         volume: 1;
+         refDistance: 10"
 
+  text="value: ¿Hasta cuándo molestas?;
+        color: #35374A;
+        align: center;
+        width: 7;
+        wrapCount: 28">
+</a-entity>
 
-  <!-- PISO INFINITO -->
-
-  <a-plane
-    position="0 0 0"
-    rotation="-90 0 0"
-    width="500"
-    height="500"
-    color="#e463f5">
-  </a-plane>
-
-
-  <!-- CIELO -->
-
-  <a-sky color="#ffffff"></a-sky>
-
-  <!-- ILUMINACIÓN -->
-
-  <a-light
-    type="ambient"
-    color="#FFFFFF"
-    intensity="1.5">
-  </a-light>
-
-
-  <!-- CÁMARA -->
-
-  <a-entity
-    id="camara"
-    camera="fov: 75"
-    position="0 1.6 0"
-    look-controls="pointerLockEnabled: false; mouseEnabled: true"
-    wasd-controls="acceleration: 10; fly: false">
-  </a-entity>
-
-</a-scene>
