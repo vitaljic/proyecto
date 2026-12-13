@@ -100,7 +100,10 @@
     position="2 4 -3" rotation="0 -90 0"
   scale="4 4 4"
   sound="src: #campana_clon_3s; on: click;
-positional: true">
+positional: true"
+animation__click="property: rotation;
+from: 0 0 0; to: 0 90 0;
+dur: 1000; startEvents: click
     <a-entity
   cursor="rayOrigin: mouse; fuse: false"
   raycaster="objects: .clickeable; far: 20">
