@@ -301,9 +301,8 @@ dur: 200; startEvents: mouseleave"
 </a-entity>  
 
     <!-- Vagón generado con geometría sencilla -->
-    <a-entity crear-vagon></a-entity>
+    <a-entity crear-vagon>
     </a-entity>
-
 <a-entity
   cursor="rayOrigin: mouse; fuse: false"
   raycaster="objects: .clickeable; far: 20">
@@ -316,10 +315,6 @@ dur: 200; startEvents: mouseleave"
   position="0 1.6 4"
   look-controls="pointerLockEnabled: false; mouseEnabled: true"
   wasd-controls="acceleration: 15; fly: false"
-  sound="src: #tren_en_marcha_suave_15s;
-           autoplay: true;
-           loop: true;
-           positional: false;
 
    limites-camara="
     minX: -0.48;
