@@ -114,7 +114,15 @@ sound="src: #ocupada; on: click;
   cursor="rayOrigin: mouse; fuse: false"
   raycaster="objects: .clickeable; far: 20">
 </a-entity>
-</a-entity>
+
+ <a-box
+  position="0 1 6"
+  rotation="0 45 0"
+  scale="0.5 0.5 0.5"
+  color="#fc0000"
+  class="clickeable"
+  onclick="window.location.href='./index.html'">
+</a-box>
 
  <!-- Luz cálida lateral -->
     <a-light type="ambient" color="#C3CCD8" intensity="0.8">
